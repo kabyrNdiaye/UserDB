@@ -18,7 +18,7 @@ public class UtilisateurDao
 	{
 		String sql = "INSERT INTO utilisateurs (nom, prenom, login, password) VALUES (?, ?, ?, ?)";
 
-		try (Connection conn = DBConnection.getConnection();
+		try (Connection conn = Connexion_DB.getConnection();
 			 PreparedStatement ps = conn.prepareStatement(sql))
 		{
 			ps.setString(1, utilisateur.getNom());
@@ -35,15 +35,13 @@ public class UtilisateurDao
 		}
 	}
 
-	// -----------------------------------------------------------------------
-	// Lister tous
-	// -----------------------------------------------------------------------
+
 	public static ArrayList<Utilisateur> lister()
 	{
 		ArrayList<Utilisateur> liste = new ArrayList<>();
 		String sql = "SELECT id, nom, prenom, login, password FROM utilisateurs ORDER BY id";
 
-		try (Connection conn = DBConnection.getConnection();
+		try (Connection conn = Connexion_DB.getConnection();
 			 PreparedStatement ps = conn.prepareStatement(sql);
 			 ResultSet rs = ps.executeQuery())
 		{
@@ -66,14 +64,12 @@ public class UtilisateurDao
 		return liste;
 	}
 
-	// -----------------------------------------------------------------------
-	// Obtenir un utilisateur par id
-	// -----------------------------------------------------------------------
+
 	public static Utilisateur get(int id)
 	{
 		String sql = "SELECT id, nom, prenom, login, password FROM utilisateurs WHERE id = ?";
 
-		try (Connection conn = DBConnection.getConnection();
+		try (Connection conn = Connexion_DB.getConnection();
 			 PreparedStatement ps = conn.prepareStatement(sql))
 		{
 			ps.setInt(1, id);
@@ -100,14 +96,12 @@ public class UtilisateurDao
 		return null;
 	}
 
-	// -----------------------------------------------------------------------
-	// Modifier
-	// -----------------------------------------------------------------------
+
 	public static boolean modifier(Utilisateur utilisateur)
 	{
 		String sql = "UPDATE utilisateurs SET nom = ?, prenom = ?, login = ?, password = ? WHERE id = ?";
 
-		try (Connection conn = DBConnection.getConnection();
+		try (Connection conn = Connexion_DB.getConnection();
 			 PreparedStatement ps = conn.prepareStatement(sql))
 		{
 			ps.setString(1, utilisateur.getNom());
@@ -125,14 +119,12 @@ public class UtilisateurDao
 		}
 	}
 
-	// -----------------------------------------------------------------------
-	// Supprimer
-	// -----------------------------------------------------------------------
+
 	public static boolean supprimer(int id)
 	{
 		String sql = "DELETE FROM utilisateurs WHERE id = ?";
 
-		try (Connection conn = DBConnection.getConnection();
+		try (Connection conn = Connexion_DB.getConnection();
 			 PreparedStatement ps = conn.prepareStatement(sql))
 		{
 			ps.setInt(1, id);

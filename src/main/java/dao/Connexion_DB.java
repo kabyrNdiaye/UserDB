@@ -5,10 +5,10 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 
-public class DBConnection
+public class Connexion_DB
 {
 	private static final String DRIVER   = "com.mysql.cj.jdbc.Driver";
-	private static final String URL      = "jdbc:mysql://localhost:3306/gestusers?useSSL=false&serverTimezone=UTC";
+	private static final String URL      = "jdbc:mysql://localhost:3306/users_db?useSSL=false&serverTimezone=UTC";
 	private static final String USER     = "root";
 	private static final String PASSWORD = "";
 

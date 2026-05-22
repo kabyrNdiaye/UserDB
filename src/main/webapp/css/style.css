@@ -1,7 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 /* ===== RESET ===== */
-* {
+*, *::before, *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -9,88 +9,108 @@
 
 /* ===== BASE ===== */
 body {
-    font-family: 'Nunito', Arial, sans-serif;
-    font-size: 15px;
-    background-color: #eef1f6;
-    color: #2d2d2d;
-    line-height: 1.65;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background-color: #0f0f1a;
+    color: #e2e2f0;
+    line-height: 1.6;
+    min-height: 100vh;
 }
 
 /* ===== HEADER ===== */
 header {
-    background: linear-gradient(135deg, #2c3e50, #3d5a73);
+    background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%);
     color: #fff;
-    padding: 20px 24px;
-    text-align: center;
-    letter-spacing: 0.3px;
-}
-
-header h1 {
-    font-size: 1.5em;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+    font-size: 1.1em;
     font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #a78bfa;
 }
 
 /* ===== NAVIGATION ===== */
 nav {
-    background-color: #34495e;
-    text-align: center;
-    padding: 8px 0;
+    background-color: #12122a;
+    padding: 0 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 nav ul {
     list-style: none;
-    display: inline-flex;
-    gap: 4px;
+    display: flex;
+    gap: 0;
 }
 
 nav ul li a {
     display: block;
-    padding: 8px 20px;
-    color: #ecf0f1;
+    padding: 14px 22px;
+    color: #9ca3af;
     text-decoration: none;
-    border-radius: 4px;
-    font-size: 0.9em;
+    font-size: 0.88em;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
 }
 
 nav ul li a:hover {
-    background-color: #2c3e50;
+    color: #a78bfa;
+    border-bottom-color: #a78bfa;
 }
 
 /* ===== CONTENU ===== */
 section {
     width: 90%;
-    max-width: 800px;
-    margin: 36px auto;
-    background-color: #fff;
-    padding: 32px;
-    border-radius: 8px;
-    border: 1px solid #dde3ec;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    max-width: 860px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    padding: 36px 40px;
+    border-radius: 16px;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.03);
 }
 
 h1 {
-    font-size: 1.2em;
-    font-weight: 700;
-    margin-bottom: 22px;
-    color: #2c3e50;
-    border-bottom: 2px solid #2c3e50;
-    padding-bottom: 10px;
+    font-size: 1.15em;
+    font-weight: 600;
+    margin-bottom: 28px;
+    color: #c4b5fd;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h1::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 1.2em;
+    background: linear-gradient(180deg, #8b5cf6, #6366f1);
+    border-radius: 2px;
 }
 
 /* ===== FORMULAIRES ===== */
 form {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    max-width: 400px;
+    gap: 18px;
+    max-width: 420px;
 }
 
 label {
-    font-size: 0.9em;
-    font-weight: bold;
-    color: #555;
-    margin-bottom: 4px;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: #9ca3af;
+    margin-bottom: 6px;
     display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
 }
 
 input[type="text"],
@@ -98,99 +118,168 @@ input[type="password"],
 input[type="email"],
 input[type="number"] {
     width: 100%;
-    padding: 9px 12px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 0.95em;
-    background-color: #fafafa;
+    padding: 10px 14px;
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 8px;
+    font-size: 0.93em;
+    font-family: 'Inter', sans-serif;
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #e2e2f0;
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
 
-input:focus {
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus {
     outline: none;
-    border-color: #2c3e50;
-    background-color: #fff;
+    border-color: #8b5cf6;
+    background-color: rgba(139, 92, 246, 0.07);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
 }
 
 input[type="submit"] {
     width: fit-content;
-    padding: 9px 24px;
-    background-color: #2c3e50;
+    padding: 10px 28px;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
     color: #fff;
     border: none;
-    border-radius: 4px;
-    font-family: 'Nunito', Arial, sans-serif;
-    font-size: 0.9em;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88em;
     font-weight: 600;
     cursor: pointer;
-    margin-top: 4px;
-    transition: background-color 0.15s, transform 0.1s;
+    margin-top: 6px;
+    letter-spacing: 0.4px;
+    transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
 }
 
 input[type="submit"]:hover {
-    background-color: #3d5a73;
-    transform: translateY(-1px);
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+}
+
+input[type="submit"]:active {
+    transform: translateY(0);
 }
 
 /* ===== TABLEAUX ===== */
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 12px;
-    font-size: 0.9em;
+    margin-top: 8px;
+    font-size: 0.88em;
 }
 
 table th {
-    background: linear-gradient(135deg, #2c3e50, #3d5a73);
-    color: #fff;
-    padding: 11px 14px;
+    background: rgba(139, 92, 246, 0.12);
+    color: #a78bfa;
+    padding: 12px 16px;
     text-align: left;
-    font-weight: 700;
-    font-size: 0.88em;
-    letter-spacing: 0.3px;
+    font-weight: 600;
+    font-size: 0.8em;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.2);
 }
 
 table td {
-    padding: 9px 12px;
-    border-bottom: 1px solid #e0e0e0;
-    color: #444;
+    padding: 11px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
 }
 
-table tr:nth-child(even) td {
-    background-color: #f9f9f9;
+table tr:last-child td {
+    border-bottom: none;
 }
 
 table tr:hover td {
-    background-color: #eef2f7;
+    background-color: rgba(139, 92, 246, 0.06);
 }
 
 /* ===== LIENS ===== */
 a {
-    color: #2980b9;
+    color: #818cf8;
     text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s;
 }
 
 a:hover {
-    text-decoration: underline;
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+/* Lien Modifier */
+td a[href*="update"] {
+    background: rgba(99, 102, 241, 0.12);
+    color: #818cf8;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.82em;
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    transition: background 0.2s, border-color 0.2s;
+}
+
+td a[href*="update"]:hover {
+    background: rgba(99, 102, 241, 0.25);
+    border-color: rgba(99, 102, 241, 0.5);
+    text-decoration: none;
+}
+
+/* Lien Supprimer */
+td a[href*="delete"] {
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.82em;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    transition: background 0.2s, border-color 0.2s;
+}
+
+td a[href*="delete"]:hover {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: rgba(239, 68, 68, 0.45);
+    text-decoration: none;
+}
+
+/* ===== MESSAGE VIDE ===== */
+p {
+    color: #6b7280;
+    font-style: italic;
+    font-size: 0.92em;
 }
 
 /* ===== FOOTER ===== */
 footer {
     text-align: center;
-    padding: 16px;
-    margin-top: 40px;
-    font-size: 0.82em;
-    color: #888;
-    border-top: 1px solid #ddd;
+    padding: 20px;
+    margin-top: 20px;
+    font-size: 0.78em;
+    color: #374151;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 600px) {
     section {
         width: 96%;
-        padding: 18px;
+        padding: 22px 18px;
     }
 
     nav ul li a {
-        padding: 8px 12px;
+        padding: 12px 14px;
+        font-size: 0.82em;
+    }
+
+    table {
+        font-size: 0.8em;
+    }
+
+    table th, table td {
+        padding: 9px 10px;
     }
 }
